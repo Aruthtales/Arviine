@@ -1,0 +1,17 @@
+[Unit]
+Description=Arviine Agent Core Daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/Projects/ARPROJECT/Arviine/.venv/bin/arviine-core
+WorkingDirectory=%h/Projects/ARPROJECT/Arviine
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

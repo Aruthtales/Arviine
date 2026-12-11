@@ -1,0 +1,57 @@
+llm:
+  preset: 9router-go       # 9router | 9router-go | custom | gemini
+  presets:
+    9router:    { base_url: "http://127.0.0.1:20128/v1" }
+    9router-go: { base_url: "http://127.0.0.1:20130/v1" }
+    custom:     { base_url: "http://127.0.0.1:8080/v1" }
+    gemini:     { base_url: "https://generativelanguage.googleapis.com/v1beta/openai" }
+  model: "Z"
+  timeout_s: 60
+  temperature: 0.2
+  max_output_tokens: 1024
+
+agent:
+  max_steps: 6               # 5-8
+  history_messages: 12
+  approval_timeout_s: 90
+  compact_threshold_tokens: 16000  # auto-compact saat estimasi token pesan belum-terangkum >= ambang ini
+
+policy:
+  grace_s: { close_window: 5 }   # tool notify lain: 0
+  undo_window_s: 30
+  notify_max_per_run: 5
+  notify_max_per_minute: 10
+  snapshot_max_age_s: 30
+  auto_close_app_ids: []         # allowlist app_id yang boleh ditutup tanpa Approve
+  tier_override: {}              # hanya boleh memperketat (notify -> confirm)
+
+brightness:
+  min_percent: 5
+
+tools:
+  enabled: [get_time, get_volume, get_brightness, get_windows, get_workspaces, read_file,
+            set_volume, set_brightness, open_app, focus_window, move_window_to_workspace,
+            close_window, write_file, recall, remember, forget]
+  default_timeout_s: 15
+  output_limit_chars: 4000
+
+files:
+  read_allowlist:  ["~/Projects/ARPROJECT/Arviine/workspace", "~/Documents"]
+  write_allowlist: ["~/Projects/ARPROJECT/Arviine/workspace"]
+  read_max_bytes: 32768
+  write_max_bytes: 65536
+
+apps:
+  firefox: { label: "Firefox", argv: ["firefox"] }
+  kitty: { label: "Kitty Terminal", argv: ["kitty"] }
+  chrome: { label: "Google Chrome", argv: ["google-chrome"] }
+  dolphin: { label: "Dolphin", argv: ["dolphin"] }
+  whatsie: { label: "Whatsie", argv: ["whatsie"] }
+
+privacy:
+  include_window_titles: true
+  window_title_max_chars: 80
+
+ui:
+  layer: top                 # top | overlay
+  character_size: 96

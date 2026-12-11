@@ -1,0 +1,16 @@
+[Unit]
+Description=Arviine Quickshell Floating Character & Chat UI
+PartOf=graphical-session.target
+After=arviine-core.service
+Wants=arviine-core.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/qs -c %h/Projects/ARPROJECT/Arviine/ui
+WorkingDirectory=%h/Projects/ARPROJECT/Arviine
+Restart=on-failure
+RestartSec=2s
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=graphical-session.target

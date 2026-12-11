@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arviine</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <span class="brand">Arviine</span>
+        <span id="conn" class="conn off">terputus</span>
+        <select id="model-select" class="model-select" aria-label="Model aktif"></select>
+        <button id="settings-btn" class="top-btn" type="button">Settings</button>
+        <span id="state" class="state">idle</span>
+      </header>
+
+      <div class="workspace">
+        <aside class="history">
+          <button id="new-session" type="button">+ Chat baru</button>
+          <h2>Riwayat</h2>
+          <nav id="sessions" aria-label="Riwayat sesi"></nav>
+        </aside>
+        <section class="conversation">
+          <section id="transcript" class="transcript" aria-live="polite"></section>
+          <form id="composer" class="composer">
+            <div id="slash-hints" class="slash-hints" aria-label="Saran perintah"></div>
+            <div class="composer-row">
+              <input
+                id="input"
+                type="text"
+                placeholder="Tulis pesan atau / untuk perintah..."
+                autocomplete="off"
+              />
+              <button type="submit" id="send">Kirim</button>
+              <button type="button" id="stop" class="stop" hidden>Stop</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form id="settings-form">
+        <h2>Settings Provider</h2>
+        <label>Preset
+          <select id="settings-preset">
+            <option value="9router">9router</option>
+            <option value="9router-go">9router-go</option>
+            <option value="custom">URL custom</option>
+            <option value="gemini">Gemini API</option>
+          </select>
+        </label>
+        <label>Base URL
+          <input id="settings-base-url" type="url" />
+        </label>
+        <label>Model
+          <input id="settings-model" type="text" />
+        </label>
+        <label>API key
+          <input
+            id="settings-api-key"
+            type="password"
+            autocomplete="off"
+            placeholder="Kosongkan untuk tidak mengubah"
+          />
+        </label>
+        <p id="settings-status" class="settings-status" role="status"></p>
+        <div class="settings-actions">
+          <button id="settings-test" type="button">Test Connection</button>
+          <button id="settings-save" type="submit">Simpan</button>
+          <button id="settings-close" type="button">Tutup</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+*.log
+*.qslog
+
+# Build artifacts
+app/src-tauri/target/
+app/src-tauri/gen/
+*.egg-info/
+
+# Secrets & runtime data
+.env
+*.db
+*.db-wal
+*.db-shm
